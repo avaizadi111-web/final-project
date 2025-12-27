@@ -1,0 +1,54 @@
+:root {
+    --primary: #7c83fd;
+    --bg-light: #f8f9ff;
+    --text-dark: #333;
+    --error: #ff4d4d;
+    --success: #2ecc71;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+body { background: var(--bg-light); display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+
+.container { display: flex; width: 950px; height: 650px; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+.banner { 
+    flex: 1; 
+    /* آدرس مستقیم عکس شما */
+    background: url('file:///C:/Users/Padidar/Downloads/1000179902.jpg') no-repeat center center;
+    background-size: cover;
+    color: white; 
+    padding: 40px; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center;
+    position: relative;
+}
+
+.banner::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.2); /* کمی تیره کردن برای خوانایی متن */
+}
+
+.banner-content { position: relative; z-index: 1; }
+.bottom-info { margin-top: 250px; }
+
+.form-section { flex: 1.2; padding: 40px; overflow-y: auto; }
+.tabs { display: flex; gap: 10px; margin-bottom: 30px; }
+.tab { border: none; background: none; padding: 10px 20px; cursor: pointer; border-radius: 20px; font-weight: bold; color: #888; }
+.tab.active { background: var(--primary); color: white; }
+
+.input-group { margin-bottom: 15px; }
+.input-group label { display: block; font-size: 14px; margin-bottom: 5px; font-weight: 600; }
+.input-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+
+.error { color: var(--error); font-size: 11px; display: block; height: 12px; }
+.password-hints { list-style: none; font-size: 12px; margin-top: 10px; color: #777; }
+.password-hints li.valid { color: var(--success); }
+
+button#submitBtn { width: 100%; padding: 14px; border: none; border-radius: 8px; background: var(--primary); color: white; font-weight: bold; cursor: pointer; opacity: 0.5; margin-top: 20px; }
+button#submitBtn:not(:disabled) { opacity: 1; }
+
+.success-message { color: var(--success); text-align: center; margin-top: 15px; font-weight: bold; }
